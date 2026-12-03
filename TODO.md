@@ -1,0 +1,66 @@
+# Roadmap MVP
+
+Repo ini masih pada tahap konsep. Urutan berikut adalah rencana kerja, bukan fitur yang telah tersedia. Selesaikan secara vertikal: setiap langkah sebaiknya menghasilkan sesuatu yang bisa dibuka atau dimainkan sebelum cakupannya diperluas.
+
+## 1. Fondasi proyek Godot
+
+- [ ] Buat proyek Godot 4 untuk desktop dengan struktur folder minimal.
+- [ ] Tetapkan pengaturan input, resolusi awal, dan konfigurasi render yang sesuai untuk prototipe.
+- [ ] Tambahkan scene utama yang dapat dijalankan dari editor.
+- [ ] Catat versi Godot yang digunakan dan cara membuka proyek.
+
+**Kriteria selesai:** proyek terbuka di Godot tanpa error dan scene utama dapat dijalankan.
+
+## 2. Prototipe eksplorasi
+
+- [ ] Buat satu ruangan blokout menggunakan geometri sederhana.
+- [ ] Tambahkan kontrol orang pertama, gerak dasar, kamera, dan interaksi melalui raycast.
+- [ ] Tambahkan satu objek bukti yang dapat diperiksa dan ditandai ditemukan.
+- [ ] Tampilkan prompt interaksi dan notifikasi bukti ditemukan.
+
+**Kriteria selesai:** pemain bisa berjalan di ruangan, mengarahkan pandangan ke objek, berinteraksi, dan melihat bukti masuk ke status kasus.
+
+## 3. Model kasus dan deduksi dasar
+
+- [ ] Tetapkan format data kasus lokal yang sederhana.
+- [ ] Definisikan ID bukti, tipe bukti, deskripsi, dan metode penemuan.
+- [ ] Simpan status bukti ditemukan dalam state kasus.
+- [ ] Buat validasi kesimpulan sederhana berdasarkan bukti yang dikumpulkan.
+
+**Kriteria selesai:** kasus contoh dapat dimuat dan kesimpulan dapat dinilai secara deterministik dengan pesan hasil yang jelas.
+
+## 4. Antarmuka investigasi
+
+- [ ] Tambahkan briefing kasus dan HUD eksplorasi minimal.
+- [ ] Tambahkan layar daftar bukti dan dossier tersangka.
+- [ ] Buat papan bukti sederhana yang menunjukkan petunjuk dan koneksi pemain.
+- [ ] Tambahkan form kesimpulan akhir: pelaku, metode, waktu, dan motif.
+
+**Kriteria selesai:** pemain dapat melihat bukti yang sudah ditemukan, menyusun hipotesis, dan mengirim kesimpulan.
+
+## 5. Kasus MVP
+
+- [ ] Tetapkan satu nama resmi untuk kasus pertama.
+- [ ] Tulis briefing, alur kejadian, tiga profil tersangka, dan solusi kanonis.
+- [ ] Rinci petunjuk fisik/digital serta bagaimana tiap petunjuk ditemukan.
+- [ ] Pastikan setiap kesimpulan penting didukung rangkaian bukti yang dapat dipahami.
+- [ ] Uji alur kasus dari briefing sampai laporan akhir.
+
+**Kriteria selesai:** satu kasus dapat diselesaikan dari awal sampai akhir tanpa konten placeholder yang menghalangi.
+
+## 6. Penyimpanan dan distribusi
+
+- [ ] Simpan progres kasus dan status bukti secara lokal.
+- [ ] Tambahkan pengaturan dasar dan alur mulai/lanjutkan kasus.
+- [ ] Siapkan preset ekspor desktop untuk platform yang dipilih.
+- [ ] Verifikasi build hasil ekspor pada lingkungan target.
+
+**Kriteria selesai:** progres dapat dipulihkan dan build desktop dapat dibuka di platform target.
+
+## Keputusan yang perlu dicatat saat ada bukti
+
+- Platform desktop pertama.
+- Versi minor Godot dan renderer.
+- Format file kasus dan lokasi penyimpanan.
+- Apakah detektor anomali dipertahankan sebagai elemen desain.
+- Nama final kasus pertama.
