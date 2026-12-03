@@ -4,13 +4,13 @@ Dokumen ini mencatat proyek game investigasi forensik orang pertama. Fondasi pro
 
 ## Status proyek
 
-- **Tahap:** fondasi proyek / prototipe awal
+- **Tahap:** prototipe eksplorasi awal
 - **Genre:** investigasi forensik 3D orang pertama
 - **Platform yang direncanakan:** desktop
 - **Engine:** Godot 4.7, GDScript
-- **Scene utama:** `scenes/main.tscn`
+- **Scene utama:** `scenes/main.tscn` (blokout ruangan server)
 
-**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Saat ini proyek hanya memiliki scene awal; gameplay investigasi belum diimplementasikan.
+**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Prototipe mencakup ruang server sederhana, gerak orang pertama, dan satu bukti yang dapat diperiksa.
 
 ## Konsep permainan
 
@@ -73,5 +73,6 @@ Format data kasus, mekanisme save, dan aturan skor belum ditetapkan.
 
 1. Buka folder repo ini di Godot 4.7 atau versi 4.x yang kompatibel.
 2. Jalankan project dengan tombol **Run Project** atau tekan `F6` untuk scene utama.
+3. Gunakan `WASD` untuk bergerak, mouse untuk melihat, `E` untuk memeriksa bukti, dan `Esc` untuk melepas mouse.
 
 Validasi headless: `godot --headless --path . --editor --quit`.

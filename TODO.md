@@ -1,6 +1,6 @@
 # Roadmap MVP
 
-Repo ini masih pada tahap konsep. Urutan berikut adalah rencana kerja, bukan fitur yang telah tersedia. Selesaikan secara vertikal: setiap langkah sebaiknya menghasilkan sesuatu yang bisa dibuka atau dimainkan sebelum cakupannya diperluas.
+Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap langkah sebaiknya menghasilkan sesuatu yang bisa dibuka atau dimainkan sebelum cakupannya diperluas.
 
 ## 1. Fondasi proyek Godot
 
@@ -9,16 +9,16 @@ Repo ini masih pada tahap konsep. Urutan berikut adalah rencana kerja, bukan fit
 - [x] Tambahkan scene utama yang dapat dijalankan dari editor.
 - [x] Catat versi Godot yang digunakan dan cara membuka proyek.
 
-**Implementasi awal selesai:** proyek memakai Godot 4.7, resolusi awal 1280×720, dan scene utama `scenes/main.tscn`. Godot 4.7.2 berhasil memindai proyek, tetapi uji jalan headless belum dapat dipastikan karena sandbox memblokir direktori `user://` dan akses certificate store.
+**Implementasi awal selesai:** proyek memakai Godot 4.7, resolusi awal 1280 x 720, dan scene utama `scenes/main.tscn`. Godot 4.7.2 berhasil memindai proyek, tetapi uji jalan headless belum dapat dipastikan karena sandbox memblokir direktori `user://` dan akses certificate store.
 
 ## 2. Prototipe eksplorasi
 
-- [ ] Buat satu ruangan blokout menggunakan geometri sederhana.
-- [ ] Tambahkan kontrol orang pertama, gerak dasar, kamera, dan interaksi melalui raycast.
-- [ ] Tambahkan satu objek bukti yang dapat diperiksa dan ditandai ditemukan.
-- [ ] Tampilkan prompt interaksi dan notifikasi bukti ditemukan.
+- [x] Buat satu ruangan blokout menggunakan geometri sederhana.
+- [x] Tambahkan kontrol orang pertama, gerak dasar, kamera, dan interaksi melalui raycast.
+- [x] Tambahkan satu objek bukti yang dapat diperiksa dan ditandai ditemukan.
+- [x] Tampilkan prompt interaksi dan notifikasi bukti ditemukan.
 
-**Kriteria selesai:** pemain bisa berjalan di ruangan, mengarahkan pandangan ke objek, berinteraksi, dan melihat bukti masuk ke status kasus.
+**Implementasi awal selesai:** satu ruangan server, controller WASD + mouse, raycast interaksi tombol E, dan kartu akses pertama sudah tersedia. Godot 4.7.2 memindai scene dan script tanpa error parser; uji visual/gameplay manual masih perlu dilakukan.
 
 ## 3. Model kasus dan deduksi dasar
 

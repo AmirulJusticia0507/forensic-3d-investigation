@@ -1,11 +1,137 @@
-extends Control
+extends Node3D
+
+const PlayerScene := preload("res://scenes/player.tscn")
+const EvidenceScene := preload("res://scenes/evidence.tscn")
+
+var player: CharacterBody3D
+var prompt_label: Label
+var toast_label: Label
+var toast_timer := 0.0
 
 
 func _ready() -> void:
-	var title := Label.new()
-	title.text = "PROTOCOL: TRACE"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	title.add_theme_font_size_override("font_size", 36)
-	add_child(title)
+	_build_room()
+	_build_ui()
+	player = PlayerScene.instantiate()
+	player.position = Vector3(0, 0.1, 3)
+	add_child(player)
+	_add_evidence(Vector3(0, 1.55, -4.82), "ACCESS_CARD_01", "Kartu akses", "Kartu akses tertinggal di dekat meja server.")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _process(delta: float) -> void:
+	if toast_timer > 0.0:
+		toast_timer -= delta
+		if toast_timer <= 0.0:
+			toast_label.text = ""
+
+	var target = player.get_focused_evidence()
+	prompt_label.text = "[E] Periksa: %s" % target.clue_title if target else ""
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _build_room() -> void:
+	_add_box("Floor", Vector3(0, -0.15, 0), Vector3(10, 0.3, 10), Color("202b35"))
+	_add_box("BackWall", Vector3(0, 2, -5), Vector3(10, 4, 0.25), Color("34424d"))
+	_add_box("FrontWall", Vector3(0, 2, 5), Vector3(10, 4, 0.25), Color("34424d"))
+	_add_box("LeftWall", Vector3(-5, 2, 0), Vector3(0.25, 4, 10), Color("2b3943"))
+	_add_box("RightWall", Vector3(5, 2, 0), Vector3(0.25, 4, 10), Color("2b3943"))
+	_add_box("Ceiling", Vector3(0, 4, 0), Vector3(10, 0.2, 10), Color("151d25"))
+	_add_box("ServerDesk", Vector3(0, 0.7, -2.8), Vector3(3.2, 1.2, 0.9), Color("42505b"))
+	_add_box("RackLeft", Vector3(-3.5, 1.4, -3.7), Vector3(1.2, 2.8, 1.5), Color("18232c"))
+	_add_box("RackRight", Vector3(3.5, 1.4, -3.7), Vector3(1.2, 2.8, 1.5), Color("18232c"))
+
+	var light := OmniLight3D.new()
+	light.position = Vector3(0, 3.3, 0)
+	light.light_color = Color("8ab4c9")
+	light.light_energy = 1.4
+	light.omni_range = 12
+	add_child(light)
+
+	var world := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("101820")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("56616b")
+	env.ambient_light_energy = 0.35
+	world.environment = env
+	add_child(world)
+
+
+func _build_ui() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+
+	var instructions := Label.new()
+	instructions.text = "WASD bergerak  |  Mouse melihat  |  E periksa  |  Esc lepas mouse"
+	instructions.position = Vector2(24, 20)
+	instructions.add_theme_color_override("font_color", Color("d9e7ee"))
+	layer.add_child(instructions)
+
+	var crosshair := Label.new()
+	crosshair.text = "+"
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	crosshair.position = Vector2(-7, -15)
+	crosshair.add_theme_font_size_override("font_size", 24)
+	crosshair.add_theme_color_override("font_color", Color("b9e4ee"))
+	layer.add_child(crosshair)
+
+	prompt_label = Label.new()
+	prompt_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	prompt_label.position = Vector2(-170, -90)
+	prompt_label.size = Vector2(340, 36)
+	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt_label.add_theme_font_size_override("font_size", 20)
+	prompt_label.add_theme_color_override("font_color", Color("f5c86a"))
+	layer.add_child(prompt_label)
+
+	toast_label = Label.new()
+	toast_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	toast_label.position = Vector2(-260, -48)
+	toast_label.size = Vector2(520, 36)
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.add_theme_color_override("font_color", Color("9de1b2"))
+	layer.add_child(toast_label)
+
+
+func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, color: Color) -> void:
+	var body := StaticBody3D.new()
+	body.name = box_name
+	body.position = box_position
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = box_size
+	mesh_instance.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.85
+	mesh_instance.material_override = material
+	body.add_child(mesh_instance)
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = box_size
+	collision.shape = shape
+	body.add_child(collision)
+	add_child(body)
+
+
+func _add_evidence(evidence_position: Vector3, clue_id: String, title: String, description: String) -> void:
+	var evidence = EvidenceScene.instantiate()
+	evidence.position = evidence_position
+	evidence.clue_id = clue_id
+	evidence.clue_title = title
+	evidence.clue_description = description
+	evidence.clue_found.connect(_on_clue_found)
+	add_child(evidence)
+
+
+func _on_clue_found(_clue_id: String, title: String, description: String) -> void:
+	toast_label.text = "Bukti ditemukan: %s — %s" % [title, description]
+	toast_timer = 5.0

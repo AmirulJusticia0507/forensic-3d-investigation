@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/evidence.gd" id="1_evidence"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_evidence"]
+size = Vector3(0.28, 0.06, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape_evidence"]
+size = Vector3(0.3, 0.08, 0.2)
+
+[node name="Evidence" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_evidence")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_evidence")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_evidence")
