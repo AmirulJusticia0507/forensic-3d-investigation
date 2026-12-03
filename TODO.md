@@ -22,12 +22,12 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 
 ## 3. Model kasus dan deduksi dasar
 
-- [ ] Tetapkan format data kasus lokal yang sederhana.
-- [ ] Definisikan ID bukti, tipe bukti, deskripsi, dan metode penemuan.
-- [ ] Simpan status bukti ditemukan dalam state kasus.
-- [ ] Buat validasi kesimpulan sederhana berdasarkan bukti yang dikumpulkan.
+- [x] Tetapkan format data kasus JSON lokal yang sederhana.
+- [x] Definisikan ID bukti, tipe bukti, deskripsi, dan metode penemuan.
+- [x] Simpan status bukti ditemukan dalam state kasus aktif.
+- [x] Buat validasi kesimpulan deterministik berdasarkan jawaban dan bukti yang dikumpulkan.
 
-**Kriteria selesai:** kasus contoh dapat dimuat dan kesimpulan dapat dinilai secara deterministik dengan pesan hasil yang jelas.
+**Implementasi awal selesai:** `data/cases/case_01.json` dimuat oleh autoload `CaseState`; validator mengembalikan status tiap bidang laporan serta bukti wajib yang belum ditemukan/dilampirkan. Kasus dan jawabannya masih contoh prototipe.
 
 ## 4. Antarmuka investigasi
 

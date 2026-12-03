@@ -12,10 +12,11 @@ var toast_timer := 0.0
 func _ready() -> void:
 	_build_room()
 	_build_ui()
+	CaseState.clue_discovered.connect(_on_clue_found)
 	player = PlayerScene.instantiate()
 	player.position = Vector3(0, 0.1, 3)
 	add_child(player)
-	_add_evidence(Vector3(0, 1.55, -4.82), "ACCESS_CARD_01", "Kartu akses", "Kartu akses tertinggal di dekat meja server.")
+	_add_evidence(Vector3(0, 1.55, -4.82), "ACCESS_CARD_01")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -122,13 +123,13 @@ func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, color:
 	add_child(body)
 
 
-func _add_evidence(evidence_position: Vector3, clue_id: String, title: String, description: String) -> void:
+func _add_evidence(evidence_position: Vector3, clue_id: String) -> void:
+	var clue: Dictionary = CaseState.get_clue(clue_id)
 	var evidence = EvidenceScene.instantiate()
 	evidence.position = evidence_position
 	evidence.clue_id = clue_id
-	evidence.clue_title = title
-	evidence.clue_description = description
-	evidence.clue_found.connect(_on_clue_found)
+	evidence.clue_title = clue.get("title", clue_id)
+	evidence.clue_description = clue.get("description", "")
 	add_child(evidence)
 
 

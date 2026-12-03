@@ -10,7 +10,7 @@ Dokumen ini mencatat proyek game investigasi forensik orang pertama. Fondasi pro
 - **Engine:** Godot 4.7, GDScript
 - **Scene utama:** `scenes/main.tscn` (blokout ruangan server)
 
-**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Prototipe mencakup ruang server sederhana, gerak orang pertama, dan satu bukti yang dapat diperiksa.
+**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Prototipe mencakup ruang server sederhana, gerak orang pertama, satu bukti yang dapat diperiksa, dan model kasus JSON dengan validator deduksi awal.
 
 ## Konsep permainan
 
@@ -33,7 +33,7 @@ Pemain menyelidiki lokasi kejadian, mengumpulkan bukti fisik dan digital, lalu m
 
 ## Rancangan MVP
 
-Kasus prototipe berlangsung di satu ruang server dan kantor riset. Sasaran desain awalnya adalah sekitar 15–20 menit permainan dan delapan kelompok petunjuk: kartu akses, dua temuan sidik jari, log terminal, log jaringan, rekaman CCTV, anomali panel pendingin, dan berkas tiga tersangka. Rincian serta hubungan sebab-akibatnya masih perlu divalidasi; daftar ini bukan konten yang sudah diimplementasikan.
+Kasus prototipe berlangsung di satu ruang server dan kantor riset. Sasaran desain awalnya adalah sekitar 15â€“20 menit permainan dan delapan kelompok petunjuk: kartu akses, dua temuan sidik jari, log terminal, log jaringan, rekaman CCTV, anomali panel pendingin, dan berkas tiga tersangka. Rincian serta hubungan sebab-akibatnya masih perlu divalidasi; daftar ini bukan konten yang sudah diimplementasikan.
 
 Nama kerja kasus yang muncul di catatan adalah **Silent Exfiltration** dan **Kasus Kebocoran Prototipe Malam Hari**. Pilih satu nama sebelum produksi konten.
 
@@ -61,6 +61,14 @@ Jika pendekatan hybrid dipertahankan, tanggung jawab yang diusulkan adalah:
 
 Format data kasus, mekanisme save, dan aturan skor belum ditetapkan.
 
+## Menjalankan prototipe
+
+1. Buka folder repo ini di Godot 4.7 atau versi 4.x yang kompatibel.
+2. Jalankan project dengan tombol **Run Project**.
+3. Gunakan `WASD` untuk bergerak, mouse untuk melihat, `E` untuk memeriksa bukti, dan `Esc` untuk melepas mouse.
+
+Validasi editor headless: `godot --headless --path . --editor --quit`.
+
 ## Tahapan yang disarankan
 
 1. Buat proyek Godot 4 untuk desktop dan prototipe satu ruangan.
@@ -68,11 +76,3 @@ Format data kasus, mekanisme save, dan aturan skor belum ditetapkan.
 3. Tetapkan format data kasus dan validasi kesimpulan sederhana.
 4. Tambahkan UI investigasi dan papan bukti setelah loop eksplorasi terbukti.
 5. Lengkapi kasus MVP, lalu tambahkan penyimpanan dan packaging.
-
-## Menjalankan proyek
-
-1. Buka folder repo ini di Godot 4.7 atau versi 4.x yang kompatibel.
-2. Jalankan project dengan tombol **Run Project** atau tekan `F6` untuk scene utama.
-3. Gunakan `WASD` untuk bergerak, mouse untuk melihat, `E` untuk memeriksa bukti, dan `Esc` untuk melepas mouse.
-
-Validasi headless: `godot --headless --path . --editor --quit`.

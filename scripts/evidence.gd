@@ -1,7 +1,5 @@
 extends StaticBody3D
 
-signal clue_found(clue_id: String, title: String, description: String)
-
 @export var clue_id := ""
 @export var clue_title := "Petunjuk"
 @export_multiline var clue_description := ""
@@ -21,7 +19,8 @@ func _ready() -> void:
 func interact() -> void:
 	if discovered:
 		return
-	discovered = true
-	clue_found.emit(clue_id, clue_title, clue_description)
+	discovered = CaseState.discover_clue(clue_id)
+	if not discovered:
+		return
 	visible = false
 	$CollisionShape3D.set_deferred("disabled", true)

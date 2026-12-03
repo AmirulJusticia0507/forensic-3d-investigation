@@ -1,0 +1,26 @@
+{
+  "case_id": "CASE_01",
+  "title": "Silent Exfiltration",
+  "briefing": "Sebuah prototipe riset diduga disalin dari ruang server. Periksa lokasi dan susun laporan berdasarkan petunjuk yang ditemukan.",
+  "clues": [
+    {
+      "id": "ACCESS_CARD_01",
+      "type": "physical",
+      "title": "Kartu akses",
+      "description": "Kartu akses tertinggal di dekat meja server.",
+      "method": "visual"
+    }
+  ],
+  "suspects": [
+    { "id": "SUSPECT_01", "name": "Mira Santoso", "role": "Teknisi jaringan", "alibi": "Mengaku berada di ruang kontrol." },
+    { "id": "SUSPECT_02", "name": "Raka Pradana", "role": "Kepala riset", "alibi": "Mengaku meninggalkan gedung sebelum tengah malam." },
+    { "id": "SUSPECT_03", "name": "Nadia Putri", "role": "Analis keamanan", "alibi": "Mengaku sedang bertugas di pos masuk." }
+  ],
+  "solution": {
+    "suspect_id": "SUSPECT_02",
+    "method": "credential_cloning",
+    "time": "23:12",
+    "motive": "sell_prototype",
+    "required_clue_ids": ["ACCESS_CARD_01"]
+  }
+}
