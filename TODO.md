@@ -4,12 +4,12 @@ Repo ini masih pada tahap konsep. Urutan berikut adalah rencana kerja, bukan fit
 
 ## 1. Fondasi proyek Godot
 
-- [ ] Buat proyek Godot 4 untuk desktop dengan struktur folder minimal.
-- [ ] Tetapkan pengaturan input, resolusi awal, dan konfigurasi render yang sesuai untuk prototipe.
-- [ ] Tambahkan scene utama yang dapat dijalankan dari editor.
-- [ ] Catat versi Godot yang digunakan dan cara membuka proyek.
+- [x] Buat proyek Godot 4 untuk desktop dengan struktur folder minimal.
+- [x] Tetapkan resolusi awal dan konfigurasi renderer Compatibility untuk prototipe.
+- [x] Tambahkan scene utama yang dapat dijalankan dari editor.
+- [x] Catat versi Godot yang digunakan dan cara membuka proyek.
 
-**Kriteria selesai:** proyek terbuka di Godot tanpa error dan scene utama dapat dijalankan.
+**Implementasi awal selesai:** proyek memakai Godot 4.7, resolusi awal 1280×720, dan scene utama `scenes/main.tscn`. Godot 4.7.2 berhasil memindai proyek, tetapi uji jalan headless belum dapat dipastikan karena sandbox memblokir direktori `user://` dan akses certificate store.
 
 ## 2. Prototipe eksplorasi
 

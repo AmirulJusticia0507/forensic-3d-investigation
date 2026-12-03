@@ -1,15 +1,16 @@
 # Protocol: TRACE
 
-Dokumen ini mencatat konsep awal untuk game investigasi forensik orang pertama. Repo saat ini berisi dokumentasi konsep saja; kode game dan proyek engine belum tersedia.
+Dokumen ini mencatat proyek game investigasi forensik orang pertama. Fondasi proyek Godot desktop sudah dibuat; gameplay masih dalam tahap prototipe.
 
 ## Status proyek
 
-- **Tahap:** konsep / perencanaan MVP
+- **Tahap:** fondasi proyek / prototipe awal
 - **Genre:** investigasi forensik 3D orang pertama
 - **Platform yang direncanakan:** desktop
-- **Implementasi:** belum dimulai di repo ini
+- **Engine:** Godot 4.7, GDScript
+- **Scene utama:** `scenes/main.tscn`
 
-**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Repo masih berada di tahap dokumentasi: proyek Godot dan kode game belum dibuat.
+**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Saat ini proyek hanya memiliki scene awal; gameplay investigasi belum diimplementasikan.
 
 ## Konsep permainan
 
@@ -70,4 +71,7 @@ Format data kasus, mekanisme save, dan aturan skor belum ditetapkan.
 
 ## Menjalankan proyek
 
-Proyek Godot belum dibuat, jadi belum ada instruksi menjalankan atau membangun. Langkah implementasi berikutnya adalah membuat proyek Godot 4 desktop di repo ini.
+1. Buka folder repo ini di Godot 4.7 atau versi 4.x yang kompatibel.
+2. Jalankan project dengan tombol **Run Project** atau tekan `F6` untuk scene utama.
+
+Validasi headless: `godot --headless --path . --editor --quit`.
