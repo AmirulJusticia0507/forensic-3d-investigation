@@ -2,11 +2,13 @@ extends Node3D
 
 const PlayerScene := preload("res://scenes/player.tscn")
 const EvidenceScene := preload("res://scenes/evidence.tscn")
+const CaseOSScript := preload("res://scripts/case_os.gd")
 
 var player: CharacterBody3D
 var prompt_label: Label
 var toast_label: Label
 var toast_timer := 0.0
+var case_os: Control
 
 
 func _ready() -> void:
@@ -31,7 +33,19 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("toggle_case_os"):
+		case_os.visible = not case_os.visible
+		if case_os.visible:
+			case_os.refresh()
+		player.set_controls_locked(case_os.visible)
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if case_os.visible else Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and case_os.visible:
+		case_os.visible = false
+		player.set_controls_locked(false)
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -71,7 +85,7 @@ func _build_ui() -> void:
 	add_child(layer)
 
 	var instructions := Label.new()
-	instructions.text = "WASD bergerak  |  Mouse melihat  |  E periksa  |  Esc lepas mouse"
+	instructions.text = "WASD bergerak  |  Mouse melihat  |  E periksa  |  Tab terminal kasus"
 	instructions.position = Vector2(24, 20)
 	instructions.add_theme_color_override("font_color", Color("d9e7ee"))
 	layer.add_child(instructions)
@@ -100,6 +114,11 @@ func _build_ui() -> void:
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.add_theme_color_override("font_color", Color("9de1b2"))
 	layer.add_child(toast_label)
+
+	case_os = CaseOSScript.new()
+	case_os.visible = false
+	case_os.close_requested.connect(_close_case_os)
+	layer.add_child(case_os)
 
 
 func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, color: Color) -> void:
@@ -136,3 +155,9 @@ func _add_evidence(evidence_position: Vector3, clue_id: String) -> void:
 func _on_clue_found(_clue_id: String, title: String, description: String) -> void:
 	toast_label.text = "Bukti ditemukan: %s — %s" % [title, description]
 	toast_timer = 5.0
+
+
+func _close_case_os() -> void:
+	case_os.visible = false
+	player.set_controls_locked(false)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

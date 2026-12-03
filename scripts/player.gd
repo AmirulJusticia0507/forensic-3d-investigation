@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var ray: RayCast3D = $Camera3D/InteractRay
 
 var pitch := 0.0
+var controls_locked := false
 
 
 func _ready() -> void:
@@ -14,6 +15,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if controls_locked:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		pitch = clampf(pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-80), deg_to_rad(80))
@@ -25,6 +28,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if controls_locked:
+		velocity = Vector3.ZERO
+		return
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity.x = direction.x * walk_speed
@@ -34,6 +40,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+
+
+func set_controls_locked(locked: bool) -> void:
+	controls_locked = locked
 
 
 func get_focused_evidence():

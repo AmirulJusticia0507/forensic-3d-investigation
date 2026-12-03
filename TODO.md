@@ -31,12 +31,12 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 
 ## 4. Antarmuka investigasi
 
-- [ ] Tambahkan briefing kasus dan HUD eksplorasi minimal.
-- [ ] Tambahkan layar daftar bukti dan dossier tersangka.
-- [ ] Buat papan bukti sederhana yang menunjukkan petunjuk dan koneksi pemain.
-- [ ] Tambahkan form kesimpulan akhir: pelaku, metode, waktu, dan motif.
+- [x] Tambahkan briefing kasus dan HUD eksplorasi minimal.
+- [x] Tambahkan layar daftar bukti dan dossier tersangka.
+- [x] Buat papan bukti sederhana yang mencatat koneksi bukti ke tersangka.
+- [x] Tambahkan form kesimpulan akhir: pelaku, metode, waktu, dan motif.
 
-**Kriteria selesai:** pemain dapat melihat bukti yang sudah ditemukan, menyusun hipotesis, dan mengirim kesimpulan.
+**Implementasi awal selesai:** terminal kasus dibuka dengan `Tab`, memperlihatkan briefing/bukti/dossier, mencatat koneksi bukti ke tersangka, dan mengevaluasi laporan akhir. Koneksi yang dilaporkan hanya dihitung untuk tersangka yang dipilih.
 
 ## 5. Kasus MVP
 

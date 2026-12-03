@@ -6,6 +6,7 @@ const CASE_PATH := "res://data/cases/case_01.json"
 
 var active_case: Dictionary = {}
 var discovered_clue_ids: Array[String] = []
+var evidence_links: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -24,6 +25,7 @@ func load_case(path: String) -> bool:
 
 	active_case = parsed
 	discovered_clue_ids.clear()
+	evidence_links.clear()
 	return true
 
 
@@ -36,6 +38,31 @@ func get_clue(clue_id: String) -> Dictionary:
 
 func get_suspects() -> Array:
 	return active_case.get("suspects", [])
+
+
+func add_evidence_link(clue_id: String, suspect_id: String) -> bool:
+	if not is_clue_discovered(clue_id) or not _has_suspect(suspect_id):
+		return false
+	var link := {"clue_id": clue_id, "suspect_id": suspect_id}
+	if evidence_links.has(link):
+		return false
+	evidence_links.append(link)
+	return true
+
+
+func get_linked_clue_ids(suspect_id: String) -> Array[String]:
+	var linked_ids: Array[String] = []
+	for link in evidence_links:
+		if link.get("suspect_id", "") == suspect_id:
+			linked_ids.append(link.get("clue_id", ""))
+	return linked_ids
+
+
+func _has_suspect(suspect_id: String) -> bool:
+	for suspect in get_suspects():
+		if suspect.get("id", "") == suspect_id:
+			return true
+	return false
 
 
 func is_clue_discovered(clue_id: String) -> bool:
