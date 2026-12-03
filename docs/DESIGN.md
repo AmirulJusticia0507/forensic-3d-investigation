@@ -33,7 +33,7 @@ Game investigasi forensik orang pertama untuk desktop. Pemain memeriksa lokasi, 
 - **Pemeriksaan biasa:** membaca, membuka, atau memutar objek yang relevan.
 - **UV:** menampakkan jejak tersembunyi yang sudah ditetapkan kasus.
 - **Ekstraksi digital:** membuka log atau metadata pada perangkat tertentu.
-- **Detektor anomali:** fitur opsional yang perlu diputuskan sebelum produksi konten; hindari mencampurnya dengan bukti forensik realistis tanpa aturan fiksi yang konsisten.
+- **Detektor anomali:** tidak dipakai dalam MVP. Fokus kasus pertama tetap pada petunjuk fisik dan digital yang dapat dijelaskan.
 
 ## Penyelesaian kasus
 

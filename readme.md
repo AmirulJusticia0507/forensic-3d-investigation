@@ -24,42 +24,38 @@ Pemain menyelidiki lokasi kejadian, mengumpulkan bukti fisik dan digital, lalu m
 4. Menganalisis log, profil, dan bukti di terminal investigasi.
 5. Menghubungkan bukti di papan deduksi dan mengirim laporan akhir.
 
-### Alat dan analisis yang diusulkan
+### Alat investigasi
 
 - **Pemindai UV:** menampakkan jejak tersembunyi seperti sidik jari atau residu biologis.
 - **Dongle forensik digital:** mengambil log akses, data terminal, atau metadata kamera.
-- **Detektor anomali (opsional):** menemukan kejanggalan fisik atau elektromagnetik jika elemen fiksi ilmiah dipertahankan.
+- **Detektor anomali:** tidak termasuk kasus MVP; fokus awal pada petunjuk forensik fisik dan digital.
 - **Papan bukti:** menampilkan petunjuk dan hubungan yang dibuat pemain.
 
 ## Rancangan MVP
 
-Kasus prototipe berlangsung di satu ruang server dan kantor riset. Sasaran desain awalnya adalah durasi 15 sampai 20 menit dan delapan kelompok petunjuk: kartu akses, dua temuan sidik jari, log terminal, log jaringan, rekaman CCTV, anomali panel pendingin, dan berkas tiga tersangka. Rincian serta hubungan bukti masih perlu divalidasi.
+Kasus **Silent Exfiltration** berlangsung di satu ruang server dan kantor riset, dengan tujuh petunjuk dan tiga tersangka. Alat `1` memeriksa petunjuk visual, `2` mengaktifkan UV, dan `3` mengekstrak bukti digital. Konten masih berupa prototipe dan perlu playtest.
 
-Nama kerja kasus yang muncul di catatan adalah **Silent Exfiltration** dan **Kasus Kebocoran Prototipe Malam Hari**. Pilih satu nama sebelum produksi konten.
+Durasi sasaran awal: 15 sampai 20 menit.
 
-## Arah teknis yang masih perlu diputuskan
+## Stack prototipe
 
-Catatan konsep sebelumnya mengusulkan beberapa kombinasi. Untuk memulai prototipe, pilihan awalnya adalah:
+- **Engine:** Godot 4.7 dengan renderer Compatibility.
+- **Bahasa dan UI:** GDScript dan UI bawaan Godot.
+- **Data kasus:** JSON di `data/cases/`.
+- **Target:** desktop native Godot.
 
-- **Engine dan target:** Godot 4, desktop.
-- **Antarmuka investigasi:** UI Godot untuk prototipe pertama; opsi Vue belum dibutuhkan.
-- **Shell desktop:** ekspor desktop native Godot; Tauri belum dipakai.
-- **Mesin deduksi:** GDScript untuk validasi awal; C++/WebAssembly ditunda sampai ada kebutuhan terukur.
+Integrasi Tauri, Vue, C++, dan WebAssembly tidak digunakan pada prototipe saat ini.
 
-Keputusan ini menjaga prototipe awal tetap satu stack dan menghindari integrasi engine dengan UI web sebelum gameplay dasar terbukti. Pilihan tersebut dapat ditinjau lagi setelah prototipe ruangan berjalan.
+## Arsitektur prototipe
 
-## Kandidat arsitektur
-
-Jika pendekatan hybrid dipertahankan, tanggung jawab yang diusulkan adalah:
-
-| Bagian | Tanggung jawab kandidat |
+| Bagian | Tanggung jawab |
 | --- | --- |
 | Engine 3D | Eksplorasi, pencahayaan, interaksi objek, dan penemuan bukti |
 | UI investigasi | HUD, terminal, dossier, dan papan bukti di Godot |
 | Logika deduksi | Validasi hubungan bukti dan kesimpulan kasus dengan GDScript pada prototipe |
 | Build desktop | Ekspor desktop native Godot |
 
-Format data kasus, mekanisme save, dan aturan skor belum ditetapkan.
+Progres belum disimpan setelah aplikasi ditutup. Mekanisme save dan aturan skor belum dibuat.
 
 ## Menjalankan prototipe
 

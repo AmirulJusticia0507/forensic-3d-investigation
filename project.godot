@@ -30,6 +30,9 @@ move_left={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode":
 move_right={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 68)]}
 interact={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 69)]}
 toggle_case_os={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 4194306)]}
+tool_visual={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 49)]}
+tool_uv={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 50)]}
+tool_digital={"deadzone": 0.2, "events": [Object(InputEventKey, "physical_keycode": 51)]}
 
 [rendering]
 

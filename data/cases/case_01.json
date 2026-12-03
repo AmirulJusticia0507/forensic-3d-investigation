@@ -1,26 +1,108 @@
 {
   "case_id": "CASE_01",
   "title": "Silent Exfiltration",
-  "briefing": "Sebuah prototipe riset diduga disalin dari ruang server. Periksa lokasi dan susun laporan berdasarkan petunjuk yang ditemukan.",
+  "briefing": "Pada 14 Oktober, sebuah prototipe chip riset disalin dari ruang server Lab Arunika. Kepala riset Raka Pradana mengaku meninggalkan gedung pukul 22:50. Periksa tujuh petunjuk, cocokkan kronologinya, lalu kirim laporan.",
+  "timeline": [
+    { "time": "22:50", "event": "Raka mengaku keluar dari gedung; tidak ada catatan keluar yang cocok pada pintu staf." },
+    { "time": "23:08", "event": "Panel pendingin dialihkan ke mode servis menggunakan kredensial supervisor." },
+    { "time": "23:10", "event": "Perekam CCTV ruang server berhenti menerima video selama tiga menit." },
+    { "time": "23:12", "event": "Sesi SSH menyalin direktori prototipe ke perangkat eksternal." },
+    { "time": "23:14", "event": "Laptop terdaftar atas nama Raka tersambung ke Wi-Fi lab." },
+    { "time": "23:17", "event": "CCTV kembali merekam; tidak ada kartu akses staf yang tercatat keluar." }
+  ],
   "clues": [
     {
       "id": "ACCESS_CARD_01",
       "type": "physical",
-      "title": "Kartu akses",
-      "description": "Kartu akses tertinggal di dekat meja server.",
-      "method": "visual"
+      "title": "Kartu akses duplikat",
+      "description": "Kartu bertanda CL-17 tidak terdaftar di inventaris. Permukaannya memiliki goresan baru di dekat antena RFID.",
+      "method": "visual",
+      "location": "Di dekat rak server",
+      "supports": ["SUSPECT_02"]
+    },
+    {
+      "id": "FP_VAULT_01",
+      "type": "physical",
+      "title": "Sidik jari pada rak prototipe",
+      "description": "Sidik jari cocok dengan Raka Pradana pada gagang laci prototipe. Hasil ini membuktikan akses, tetapi tidak menentukan kapan akses terjadi.",
+      "method": "uv",
+      "location": "Gagang laci rak server",
+      "supports": ["SUSPECT_02"]
+    },
+    {
+      "id": "FP_CUP_01",
+      "type": "physical",
+      "title": "Sidik jari pada cangkir",
+      "description": "Sidik jari cocok dengan Mira Santoso. Cangkir berada di area kerja umum dan tidak membuktikan kehadirannya saat pencurian.",
+      "method": "uv",
+      "location": "Meja kerja utama",
+      "supports": ["SUSPECT_01"]
+    },
+    {
+      "id": "SSH_LOG_01",
+      "type": "digital",
+      "title": "Log sesi SSH",
+      "description": "Akun supervisor membuka sesi pada 23:12 dan menyalin direktori prototipe. Kunci sesi dibuat dari workstation Raka.",
+      "method": "digital_extraction",
+      "location": "Workstation riset",
+      "supports": ["SUSPECT_02"]
+    },
+    {
+      "id": "ROUTER_LOG_01",
+      "type": "digital",
+      "title": "Log router Wi-Fi",
+      "description": "MAC address laptop Raka tersambung ke access point lab pukul 23:14, bertentangan dengan alibinya.",
+      "method": "digital_extraction",
+      "location": "Terminal jaringan",
+      "supports": ["SUSPECT_02"]
+    },
+    {
+      "id": "CCTV_GAP_01",
+      "type": "digital",
+      "title": "Jeda rekaman CCTV",
+      "description": "Rekaman berhenti pukul 23:10 setelah kredensial supervisor dipakai untuk mengubah jadwal retensi kamera.",
+      "method": "digital_extraction",
+      "location": "Konsol CCTV",
+      "supports": ["SUSPECT_02"]
+    },
+    {
+      "id": "COOLING_LOG_01",
+      "type": "physical",
+      "title": "Panel pendingin dalam mode servis",
+      "description": "Panel dialihkan ke mode servis pukul 23:08. Segel panel terpotong rapi, memberi akses ke port pemeliharaan di belakang rak.",
+      "method": "visual",
+      "location": "Panel pendingin sisi utara",
+      "supports": ["SUSPECT_02"]
     }
   ],
   "suspects": [
-    { "id": "SUSPECT_01", "name": "Mira Santoso", "role": "Teknisi jaringan", "alibi": "Mengaku berada di ruang kontrol." },
-    { "id": "SUSPECT_02", "name": "Raka Pradana", "role": "Kepala riset", "alibi": "Mengaku meninggalkan gedung sebelum tengah malam." },
-    { "id": "SUSPECT_03", "name": "Nadia Putri", "role": "Analis keamanan", "alibi": "Mengaku sedang bertugas di pos masuk." }
+    {
+      "id": "SUSPECT_01",
+      "name": "Mira Santoso",
+      "role": "Teknisi jaringan",
+      "alibi": "Mengaku bertugas di ruang kontrol dari 22:30 sampai 23:30.",
+      "motive": "Pernah ditegur karena perubahan konfigurasi tanpa tiket kerja."
+    },
+    {
+      "id": "SUSPECT_02",
+      "name": "Raka Pradana",
+      "role": "Kepala riset",
+      "alibi": "Mengaku meninggalkan gedung pukul 22:50 untuk bertemu calon investor.",
+      "motive": "Memiliki utang pribadi dan akses supervisor ke prototipe."
+    },
+    {
+      "id": "SUSPECT_03",
+      "name": "Nadia Putri",
+      "role": "Analis keamanan",
+      "alibi": "Mengaku berada di pos masuk dan tidak memiliki akses ke workstation riset.",
+      "motive": "Kontraknya akan ditinjau ulang pada akhir bulan."
+    }
   ],
   "solution": {
     "suspect_id": "SUSPECT_02",
     "method": "credential_cloning",
     "time": "23:12",
     "motive": "sell_prototype",
-    "required_clue_ids": ["ACCESS_CARD_01"]
+    "required_clue_ids": ["ACCESS_CARD_01", "SSH_LOG_01", "ROUTER_LOG_01", "CCTV_GAP_01"]
   }
 }

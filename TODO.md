@@ -40,13 +40,13 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 
 ## 5. Kasus MVP
 
-- [ ] Tetapkan satu nama resmi untuk kasus pertama.
-- [ ] Tulis briefing, alur kejadian, tiga profil tersangka, dan solusi kanonis.
-- [ ] Rinci petunjuk fisik/digital serta bagaimana tiap petunjuk ditemukan.
-- [ ] Pastikan setiap kesimpulan penting didukung rangkaian bukti yang dapat dipahami.
-- [ ] Uji alur kasus dari briefing sampai laporan akhir.
+- [x] Tetapkan nama resmi kasus pertama: **Silent Exfiltration**.
+- [x] Tulis briefing, alur kejadian, tiga profil tersangka, dan solusi kanonis.
+- [x] Rinci petunjuk fisik/digital serta metode temuan visual, UV, atau ekstraksi digital.
+- [x] Pastikan laporan memerlukan gabungan bukti akses, log penyalinan, aktivitas jaringan, dan jeda CCTV.
+- [x] Jalankan smoke test untuk pemuatan kasus, hubungan bukti, laporan benar, dan waktu yang salah.
 
-**Kriteria selesai:** satu kasus dapat diselesaikan dari awal sampai akhir tanpa konten placeholder yang menghalangi.
+**Implementasi awal selesai:** tujuh petunjuk berada di scene; alat `1` visual, `2` UV, dan `3` ekstraksi digital hanya membuka petunjuk dengan metode yang sesuai. Kasus memiliki kronologi dan solusi kanonis. Smoke test logika berjalan otomatis; playtest visual lengkap masih perlu dilakukan.
 
 ## 6. Penyimpanan dan distribusi
 
@@ -57,10 +57,10 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 
 **Kriteria selesai:** progres dapat dipulihkan dan build desktop dapat dibuka di platform target.
 
-## Keputusan yang perlu dicatat saat ada bukti
+## Keputusan proyek saat ini
 
-- Platform desktop pertama.
-- Versi minor Godot dan renderer.
-- Format file kasus dan lokasi penyimpanan.
-- Apakah detektor anomali dipertahankan sebagai elemen desain.
-- Nama final kasus pertama.
+- Platform: desktop native.
+- Engine: Godot 4.7, renderer Compatibility.
+- Format kasus: JSON di `data/cases/`.
+- Kasus pertama: **Silent Exfiltration**.
+- Detektor anomali sci-fi tidak termasuk MVP; petunjuk panel pendingin memakai bukti fisik/log servis.

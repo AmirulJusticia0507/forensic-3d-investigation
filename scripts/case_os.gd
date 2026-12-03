@@ -90,14 +90,15 @@ func _show_evidence() -> void:
 	_add_heading("Daftar bukti")
 	for clue in CaseState.active_case.get("clues", []):
 		var found := CaseState.is_clue_discovered(clue.get("id", ""))
-		_add_text("%s  %s — %s" % ["[Ditemukan]" if found else "[Belum ditemukan]", clue.get("title", "Petunjuk"), clue.get("description", "") if found else "Informasi terkunci sampai diperiksa di lokasi."])
+		var detail := "%s | %s" % [clue.get("method", ""), clue.get("description", "")] if found else "Informasi terkunci sampai diperiksa di lokasi."
+		_add_text("%s  %s — %s" % ["[Ditemukan]" if found else "[Belum ditemukan]", clue.get("title", "Petunjuk"), detail])
 
 
 func _show_dossier() -> void:
 	_clear_page()
 	_add_heading("Dossier tersangka")
 	for suspect in CaseState.get_suspects():
-		_add_text("%s — %s\nAlibi: %s" % [suspect.get("name", "Tidak diketahui"), suspect.get("role", ""), suspect.get("alibi", "Belum ada pernyataan.")])
+		_add_text("%s — %s\nAlibi: %s\nCatatan: %s" % [suspect.get("name", "Tidak diketahui"), suspect.get("role", ""), suspect.get("alibi", "Belum ada pernyataan."), suspect.get("motive", "Tidak ada catatan.")])
 
 
 func _show_board() -> void:

@@ -7,6 +7,7 @@ const CaseOSScript := preload("res://scripts/case_os.gd")
 var player: CharacterBody3D
 var prompt_label: Label
 var toast_label: Label
+var tool_label: Label
 var toast_timer := 0.0
 var case_os: Control
 
@@ -18,7 +19,17 @@ func _ready() -> void:
 	player = PlayerScene.instantiate()
 	player.position = Vector3(0, 0.1, 3)
 	add_child(player)
-	_add_evidence(Vector3(0, 1.55, -4.82), "ACCESS_CARD_01")
+	var clue_positions := {
+		"ACCESS_CARD_01": Vector3(0, 1.55, -4.82),
+		"FP_VAULT_01": Vector3(-3.5, 2.0, -2.72),
+		"FP_CUP_01": Vector3(1.0, 1.42, -2.12),
+		"SSH_LOG_01": Vector3(-4.82, 1.7, -1.5),
+		"ROUTER_LOG_01": Vector3(4.82, 1.7, -1.5),
+		"CCTV_GAP_01": Vector3(0, 1.7, 4.82),
+		"COOLING_LOG_01": Vector3(-3.2, 1.5, 2.2)
+	}
+	for clue in CaseState.active_case.get("clues", []):
+		_add_evidence(clue_positions.get(clue.get("id", ""), Vector3.ZERO), clue)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -29,7 +40,12 @@ func _process(delta: float) -> void:
 			toast_label.text = ""
 
 	var target = player.get_focused_evidence()
-	prompt_label.text = "[E] Periksa: %s" % target.clue_title if target else ""
+	tool_label.text = "Alat aktif: %s" % player.get_tool_label()
+	if target:
+		var method_hint := "" if target.clue_method == player.active_method else " | butuh %s" % player.get_method_label(target.clue_method)
+		prompt_label.text = "[E] Periksa: %s%s" % [target.clue_title, method_hint]
+	else:
+		prompt_label.text = ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -85,10 +101,15 @@ func _build_ui() -> void:
 	add_child(layer)
 
 	var instructions := Label.new()
-	instructions.text = "WASD bergerak  |  Mouse melihat  |  E periksa  |  Tab terminal kasus"
+	instructions.text = "WASD bergerak  |  Mouse melihat  |  E periksa  |  1 Visual  2 UV  3 Digital  |  Tab terminal"
 	instructions.position = Vector2(24, 20)
 	instructions.add_theme_color_override("font_color", Color("d9e7ee"))
 	layer.add_child(instructions)
+
+	tool_label = Label.new()
+	tool_label.position = Vector2(24, 48)
+	tool_label.add_theme_color_override("font_color", Color("8ed8ee"))
+	layer.add_child(tool_label)
 
 	var crosshair := Label.new()
 	crosshair.text = "+"
@@ -142,19 +163,26 @@ func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, color:
 	add_child(body)
 
 
-func _add_evidence(evidence_position: Vector3, clue_id: String) -> void:
-	var clue: Dictionary = CaseState.get_clue(clue_id)
+func _add_evidence(evidence_position: Vector3, clue: Dictionary) -> void:
 	var evidence = EvidenceScene.instantiate()
 	evidence.position = evidence_position
-	evidence.clue_id = clue_id
-	evidence.clue_title = clue.get("title", clue_id)
+	evidence.clue_id = clue.get("id", "")
+	evidence.clue_title = clue.get("title", "Petunjuk")
 	evidence.clue_description = clue.get("description", "")
+	evidence.clue_type = clue.get("type", "physical")
+	evidence.clue_method = clue.get("method", "visual")
+	evidence.interaction_feedback.connect(_on_interaction_feedback)
 	add_child(evidence)
 
 
 func _on_clue_found(_clue_id: String, title: String, description: String) -> void:
 	toast_label.text = "Bukti ditemukan: %s — %s" % [title, description]
 	toast_timer = 5.0
+
+
+func _on_interaction_feedback(message: String) -> void:
+	toast_label.text = message
+	toast_timer = 3.0
 
 
 func _close_case_os() -> void:
