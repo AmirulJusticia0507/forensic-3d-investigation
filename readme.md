@@ -1,16 +1,16 @@
 # Protocol: TRACE
 
-Dokumen ini mencatat proyek game investigasi forensik orang pertama. Fondasi proyek Godot desktop sudah dibuat; gameplay masih dalam tahap prototipe.
+Protocol: TRACE adalah prototipe game investigasi forensik orang pertama untuk Windows desktop, dibuat dengan Godot 4.7.
 
 ## Status proyek
 
-- **Tahap:** prototipe eksplorasi awal
+- **Tahap:** prototipe MVP dengan ekspor Windows
 - **Genre:** investigasi forensik 3D orang pertama
-- **Platform yang direncanakan:** desktop
+- **Platform:** Windows desktop
 - **Engine:** Godot 4.7, GDScript
 - **Scene utama:** `scenes/main.tscn` (blokout ruangan server)
 
-**Keputusan awal:** Godot 4 untuk engine 3D, dengan desktop sebagai target pertama. Prototipe mencakup ruang server sederhana, gerak orang pertama, bukti yang dapat diperiksa, model kasus JSON, terminal investigasi, dan validator laporan awal.
+Prototipe mencakup ruang server sederhana, gerak orang pertama, bukti yang dapat diperiksa dengan alat berbeda, model kasus JSON, terminal investigasi, dan validator laporan awal.
 
 ## Konsep permainan
 
@@ -55,20 +55,28 @@ Integrasi Tauri, Vue, C++, dan WebAssembly tidak digunakan pada prototipe saat i
 | Logika deduksi | Validasi hubungan bukti dan kesimpulan kasus dengan GDScript pada prototipe |
 | Build desktop | Ekspor desktop native Godot |
 
-Progres belum disimpan setelah aplikasi ditutup. Mekanisme save dan aturan skor belum dibuat.
+Progres bukti dan koneksi tersimpan otomatis di `user://case_progress.json`. Sensitivitas mouse disimpan di `user://settings.cfg`. Skor numerik belum dibuat.
 
 ## Menjalankan prototipe
 
 1. Buka folder repo ini di Godot 4.7 atau versi 4.x yang kompatibel.
 2. Jalankan project dengan tombol **Run Project**.
-3. Gunakan `WASD` untuk bergerak, mouse untuk melihat, `E` untuk memeriksa bukti, dan `Tab` untuk membuka terminal kasus.
+3. Gunakan `WASD` untuk bergerak, mouse untuk melihat, `1/2/3` untuk memilih alat visual/UV/digital, `E` untuk memeriksa bukti, dan `Tab` untuk membuka terminal kasus.
 
 Validasi editor headless: `godot --headless --path . --editor --quit`.
 
+Smoke test data kasus dan penyimpanan: `godot --headless --path . --script res://tests/case_state_smoke.gd`.
+
+## Build Windows
+
+Pasang export template yang cocok dengan versi Godot, lalu jalankan:
+
+```bash
+godot --headless --path . --export-release "Windows Desktop" "build/Protocol-TRACE.exe"
+```
+
+Executable hasil build berada di `build/` dan tidak disimpan di Git.
+
 ## Tahapan yang disarankan
 
-1. Selesai: fondasi proyek Godot 4 desktop dan scene utama.
-2. Selesai: kontrol orang pertama, interaksi objek, dan bukti pertama.
-3. Selesai: format JSON dan validasi kesimpulan awal.
-4. Selesai: terminal investigasi, daftar bukti, dossier, papan koneksi, dan laporan awal.
-5. Berikutnya: lengkapi kasus MVP, penyimpanan, dan packaging.
+Fondasi, eksplorasi, model kasus, UI investigasi, konten kasus pertama, penyimpanan, dan preset ekspor Windows sudah tersedia. Playtest visual tetap menjadi langkah validasi lanjutan.

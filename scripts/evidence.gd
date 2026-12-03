@@ -11,6 +11,10 @@ var discovered := false
 
 func _ready() -> void:
 	add_to_group("evidence")
+	discovered = CaseState.is_clue_discovered(clue_id)
+	if discovered:
+		visible = false
+		$CollisionShape3D.set_deferred("disabled", true)
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color("59cbe8") if clue_type == "digital" else Color("f5c86a")
 	material.emission_enabled = true
@@ -29,3 +33,9 @@ func interact(selected_method: String) -> bool:
 	visible = false
 	$CollisionShape3D.set_deferred("disabled", true)
 	return true
+
+
+func reset_for_new_case() -> void:
+	discovered = false
+	visible = true
+	$CollisionShape3D.set_deferred("disabled", false)

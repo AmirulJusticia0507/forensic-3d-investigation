@@ -34,6 +34,21 @@ func _initialize() -> void:
 		push_error("The canonical case report should be supported.")
 		quit(1)
 		return
+	if not state.save_progress("user://case_progress_smoke.json"):
+		push_error("Could not write smoke-test progress file.")
+		quit(1)
+		return
+	var restored = load("res://scripts/case_state.gd").new()
+	if not restored.load_case("res://data/cases/case_01.json") or not restored.load_progress("user://case_progress_smoke.json"):
+		push_error("Could not restore smoke-test progress.")
+		quit(1)
+		return
+	if restored.discovered_clue_ids.size() != required_clues.size() or restored.evidence_links.size() != required_clues.size():
+		push_error("Restored evidence state does not match the saved state.")
+		quit(1)
+		return
+	restored.reset_progress("user://case_progress_smoke.json")
+	restored.free()
 
 	correct_report.time = "23:14"
 	if state.evaluate_verdict(correct_report).supported:

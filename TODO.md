@@ -9,7 +9,7 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 - [x] Tambahkan scene utama yang dapat dijalankan dari editor.
 - [x] Catat versi Godot yang digunakan dan cara membuka proyek.
 
-**Implementasi awal selesai:** proyek memakai Godot 4.7, resolusi awal 1280 x 720, dan scene utama `scenes/main.tscn`. Godot 4.7.2 berhasil memindai proyek, tetapi uji jalan headless belum dapat dipastikan karena sandbox memblokir direktori `user://` dan akses certificate store.
+**Implementasi awal selesai:** proyek memakai Godot 4.7, resolusi awal 1280 x 720, dan scene utama `scenes/main.tscn`. Pemindaian editor Godot 4.7.2 selesai tanpa parser error; sandbox menampilkan peringatan untuk certificate store dan sebagian log di `user://`.
 
 ## 2. Prototipe eksplorasi
 
@@ -18,7 +18,7 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 - [x] Tambahkan satu objek bukti yang dapat diperiksa dan ditandai ditemukan.
 - [x] Tampilkan prompt interaksi dan notifikasi bukti ditemukan.
 
-**Implementasi awal selesai:** satu ruangan server, controller WASD + mouse, raycast interaksi tombol E, dan kartu akses pertama sudah tersedia. Godot 4.7.2 memindai scene dan script tanpa error parser; uji visual/gameplay manual masih perlu dilakukan.
+**Implementasi awal selesai:** satu ruangan server, controller WASD + mouse, raycast interaksi tombol E, dan tujuh petunjuk sudah tersedia. Godot 4.7.2 memindai scene dan script tanpa parser error; uji visual/gameplay manual masih disarankan.
 
 ## 3. Model kasus dan deduksi dasar
 
@@ -50,12 +50,12 @@ Repo ini sedang membangun prototipe MVP. Selesaikan secara vertikal: setiap lang
 
 ## 6. Penyimpanan dan distribusi
 
-- [ ] Simpan progres kasus dan status bukti secara lokal.
-- [ ] Tambahkan pengaturan dasar dan alur mulai/lanjutkan kasus.
-- [ ] Siapkan preset ekspor desktop untuk platform yang dipilih.
-- [ ] Verifikasi build hasil ekspor pada lingkungan target.
+- [x] Simpan progres kasus, bukti ditemukan, dan koneksi secara lokal.
+- [x] Tambahkan pengaturan sensitivitas mouse serta alur mulai/lanjutkan kasus.
+- [x] Siapkan preset ekspor Windows desktop.
+- [x] Build dan jalankan executable hasil ekspor dalam smoke run headless.
 
-**Kriteria selesai:** progres dapat dipulihkan dan build desktop dapat dibuka di platform target.
+**Selesai:** progress smoke test berhasil menyimpan, memuat ulang, dan membersihkan file uji. Build Windows berhasil dibuat dan executable berjalan dengan exit code 0 pada smoke run headless. Uji visual di desktop masih disarankan.
 
 ## Keputusan proyek saat ini
 

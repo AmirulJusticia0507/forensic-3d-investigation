@@ -1,8 +1,8 @@
-# Arsitektur Awal
+# Arsitektur Prototipe
 
 ## Status
 
-Ini adalah rancangan untuk prototipe, bukan deskripsi implementasi yang sudah ada. Stack saat ini: Godot 4, GDScript, UI bawaan Godot, dan target desktop native. Engine tambahan, Tauri, Vue, C++, serta WebAssembly tidak termasuk dalam fondasi prototipe.
+Stack implementasi saat ini: Godot 4.7, GDScript, UI bawaan Godot, dan target desktop native. Engine tambahan, Tauri, Vue, C++, serta WebAssembly tidak digunakan.
 
 ## Batas tanggung jawab
 
@@ -25,21 +25,21 @@ Mulai dengan scene dan script Godot biasa. Pisahkan modul hanya ketika ukuran at
 5. UI menampilkan bukti yang ditemukan.
 6. Saat pemain mengirim laporan, validator membandingkan jawaban dan dukungan bukti dengan solusi kasus.
 
-## Kontrak data kandidat
+## Format data kasus
 
-Format final belum dipilih. Untuk MVP, struktur kasus setidaknya perlu menyatakan:
+Kasus disimpan di `data/cases/case_01.json`. Format ini memuat:
 
 - ID kasus, judul, dan briefing.
 - Bukti: ID stabil, jenis, deskripsi, metode penemuan, dan informasi yang dapat dibuka pemain.
 - Tersangka: ID stabil, profil, dan pernyataan/alibi.
 - Solusi: pelaku, metode, waktu, motif, serta bukti pendukung.
 
-Hindari menyimpan solusi kanonis di UI atau pada objek scene individual. Satu sumber data kasus harus digunakan oleh eksplorasi, UI, dan validator. Pertimbangkan pemisahan data solusi dari data yang terlihat pemain sebelum kasus dikemas untuk distribusi.
+Scene lokasi, terminal, dan validator membaca sumber data kasus yang sama. Dalam prototipe lokal, solusi kanonis berada di JSON untuk memudahkan iterasi. Pisahkan solusi dari konten pemain sebelum distribusi publik.
 
 ## Prinsip teknis
 
 - Gunakan ID stabil untuk kasus, bukti, dan tersangka; jangan mengandalkan nama tampilan sebagai identitas.
 - Validasi aksi menemukan bukti di logika kasus, bukan hanya dengan menyembunyikan atau menampilkan visual.
 - Jaga input pemain terkunci dengan benar saat layar investigasi terbuka.
-- Mulai dari penyimpanan lokal sederhana setelah state kasus stabil.
-- Tetapkan format dan lokasi data melalui implementasi nyata sebelum menulis instruksi build yang lebih rinci.
+- Simpan ID kasus, bukti ditemukan, dan koneksi di `user://case_progress.json`; sensitivitas mouse berada di `user://settings.cfg`.
+- Ekspor Windows menggunakan preset `Windows Desktop` pada `export_presets.cfg`.

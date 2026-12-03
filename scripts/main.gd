@@ -10,6 +10,9 @@ var toast_label: Label
 var tool_label: Label
 var toast_timer := 0.0
 var case_os: Control
+var menu_panel: PanelContainer
+var continue_button: Button
+var sensitivity_slider: HSlider
 
 
 func _ready() -> void:
@@ -18,6 +21,7 @@ func _ready() -> void:
 	CaseState.clue_discovered.connect(_on_clue_found)
 	player = PlayerScene.instantiate()
 	player.position = Vector3(0, 0.1, 3)
+	player.mouse_sensitivity = CaseState.mouse_sensitivity
 	add_child(player)
 	var clue_positions := {
 		"ACCESS_CARD_01": Vector3(0, 1.55, -4.82),
@@ -30,7 +34,8 @@ func _ready() -> void:
 	}
 	for clue in CaseState.active_case.get("clues", []):
 		_add_evidence(clue_positions.get(clue.get("id", ""), Vector3.ZERO), clue)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	player.set_controls_locked(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _process(delta: float) -> void:
@@ -49,6 +54,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if menu_panel.visible:
+		return
 	if event.is_action_pressed("toggle_case_os"):
 		case_os.visible = not case_os.visible
 		if case_os.visible:
@@ -140,6 +147,75 @@ func _build_ui() -> void:
 	case_os.visible = false
 	case_os.close_requested.connect(_close_case_os)
 	layer.add_child(case_os)
+	_build_main_menu(layer)
+
+
+func _build_main_menu(layer: CanvasLayer) -> void:
+	menu_panel = PanelContainer.new()
+	menu_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	menu_panel.position = Vector2(-220, -220)
+	menu_panel.size = Vector2(440, 440)
+	menu_panel.add_theme_stylebox_override("panel", case_os._panel_style())
+	layer.add_child(menu_panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 14)
+	menu_panel.add_child(content)
+	var title := Label.new()
+	title.text = "PROTOCOL: TRACE"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 28)
+	content.add_child(title)
+	var subtitle := Label.new()
+	subtitle.text = "Silent Exfiltration  /  Ruang server Lab Arunika"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(subtitle)
+	var start_button := Button.new()
+	start_button.text = "Mulai investigasi baru"
+	start_button.pressed.connect(_begin_case.bind(true))
+	content.add_child(start_button)
+	continue_button = Button.new()
+	continue_button.text = "Lanjutkan investigasi"
+	continue_button.disabled = not CaseState.has_saved_progress()
+	continue_button.pressed.connect(_begin_case.bind(false))
+	content.add_child(continue_button)
+	var setting_label := Label.new()
+	setting_label.text = "Sensitivitas mouse"
+	content.add_child(setting_label)
+	sensitivity_slider = HSlider.new()
+	sensitivity_slider.min_value = 0.001
+	sensitivity_slider.max_value = 0.006
+	sensitivity_slider.step = 0.0005
+	sensitivity_slider.value = CaseState.mouse_sensitivity
+	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
+	sensitivity_slider.drag_ended.connect(_save_sensitivity_setting)
+	content.add_child(sensitivity_slider)
+	var help := Label.new()
+	help.text = "WASD bergerak · Mouse melihat · E memeriksa · Tab membuka terminal"
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(help)
+
+
+func _begin_case(start_new: bool) -> void:
+	if start_new:
+		CaseState.reset_progress()
+		for evidence in get_tree().get_nodes_in_group("evidence"):
+			evidence.reset_for_new_case()
+	else:
+		CaseState.load_progress()
+	menu_panel.visible = false
+	continue_button.disabled = not CaseState.has_saved_progress()
+	player.set_controls_locked(false)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_sensitivity_changed(value: float) -> void:
+	if player:
+		player.mouse_sensitivity = value
+
+
+func _save_sensitivity_setting(_changed: bool) -> void:
+	CaseState.save_mouse_sensitivity(sensitivity_slider.value)
 
 
 func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, color: Color) -> void:
